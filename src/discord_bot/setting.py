@@ -1,0 +1,48 @@
+import json
+from typing import Any
+
+class Setting:
+    def __init__(self, config_load_obj: dict, default_values: dict) -> None:
+        self.twitter_image_channel_id: int | None = config_load_obj.get('twitter_image_channel_id', default_values.get('twitter_image_channel_id', None))
+
+# botの設定を管理するクラス
+class SettingManager:
+    # botの設定を管理するクラス
+    def __init__(self, file_path: str) -> None:
+        # 設定ファイルのパス
+        self.file_path: str = file_path
+        # 設定をロードする
+        settings: dict | None = self.load_settings()
+        # 設定がロードできなかった場合はデフォルト値を使用する
+        if settings is None:
+            self.settings: Setting = Setting({}, {})
+        else:
+            self.settings: Setting = Setting(settings, {})
+
+    # 設定をロードする
+    def load_settings(self) -> dict | None:
+        try:
+            with open(self.file_path, 'r') as f:
+                return json.load(f)
+        except FileNotFoundError:
+            return None
+        except json.JSONDecodeError:
+            return None
+
+    # 設定を保存する
+    def save_settings(self) -> None:
+        with open(self.file_path, 'w') as f:
+            json.dump(self.settings, f, indent=4)
+
+    # 設定を取得する
+    def get(self, key, default=None) -> Any:
+        if self.settings is None:
+            return default
+        return getattr(self.settings, key, default)
+
+    # 設定を変更する
+    def set(self, key, value):
+        if self.settings is None:
+            self.settings = Setting({}, {})
+        setattr(self.settings, key, value)
+        self.save_settings()
