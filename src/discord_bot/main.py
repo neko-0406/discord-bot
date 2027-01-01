@@ -16,7 +16,7 @@ class MomijiServerBot(commands.Bot):
         super().__init__(command_prefix=";",intents=intents)
 
         # setting.jsonのパスを取得
-        setting_file_path = Path(__file__).parent.parent / "setting.json"
+        setting_file_path = Path.cwd() / "setting.json"
         # SettingManagerを初期化
         self.setting_manager = SettingManager(str(setting_file_path))
 
