@@ -6,11 +6,19 @@ from discord import Intents
 from discord.ext import commands
 from dotenv import load_dotenv
 
+from discord_bot.setting import SettingManager
+
 
 class MomijiServerBot(commands.Bot):
     def __init__(self) -> None:
+        # Intentsを全て有効化
         intents = Intents.all()
         super().__init__(command_prefix=";",intents=intents)
+
+        # setting.jsonのパスを取得
+        setting_file_path = Path(__file__).parent.parent / "setting.json"
+        # SettingManagerを初期化
+        self.setting_manager = SettingManager(str(setting_file_path))
 
     async def setup_hook(self) -> None:
         # cogsフォルダ探索

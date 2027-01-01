@@ -1,9 +1,12 @@
 import json
-from typing import Any
+from typing import Any, Final
+
+# 設定ファイルのキー
+TWITTER_IMAGE_CHANNEL_ID: Final[str] = "twitter_image_channel_id"
 
 class Setting:
     def __init__(self, config_load_obj: dict, default_values: dict) -> None:
-        self.twitter_image_channel_id: int | None = config_load_obj.get('twitter_image_channel_id', default_values.get('twitter_image_channel_id', None))
+        self.twitter_image_channel_id: int | None = config_load_obj.get(TWITTER_IMAGE_CHANNEL_ID, default_values.get(TWITTER_IMAGE_CHANNEL_ID, None))
 
 # botの設定を管理するクラス
 class SettingManager:
@@ -25,8 +28,10 @@ class SettingManager:
             with open(self.file_path, 'r') as f:
                 return json.load(f)
         except FileNotFoundError:
+            print(f"設定ファイルが見つかりません: {self.file_path}")
             return None
         except json.JSONDecodeError:
+            print(f"設定ファイルの読み込みに失敗しました: {self.file_path}")
             return None
 
     # 設定を保存する
