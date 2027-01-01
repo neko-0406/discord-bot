@@ -3,6 +3,7 @@ import os
 from pathlib import Path
 
 from discord import Intents
+import discord
 from discord.ext import commands
 from dotenv import load_dotenv
 
@@ -37,6 +38,14 @@ class MomijiServerBot(commands.Bot):
         for filename in os.listdir(cogs_path):
             if filename.endswith(".py") and not filename.startswith("_"):
                 await self.load_extension(f"{__package__}.cogs.{filename[:-3]}")
+        print(f"cogsの読み込みが完了しました: {cogs_path}")
+                
+        # test_server_idが設定されている場合は、指定されたサーバーにのみコマンドを登録する
+        test_server_id = self.setting_manager.get("test_server_id")
+        if test_server_id is not None:
+            self.tree.copy_global_to(guild=discord.Object(id=test_server_id))
+            await self.tree.sync(guild=discord.Object(id=test_server_id))
+            print(f"コマンドの同期が完了しました: {test_server_id if test_server_id is not None else '全サーバー'}")
 
 def main() -> None:
     # .env読み込み

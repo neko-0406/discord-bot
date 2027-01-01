@@ -3,10 +3,12 @@ from typing import Any, Final
 
 # 設定ファイルのキー
 TWITTER_IMAGE_CHANNEL_ID: Final[str] = "twitter_image_channel_id"
+TEST_SERVER_ID: Final[str] = "test-server_id"
 
 class Setting:
     def __init__(self, config_load_obj: dict, default_values: dict) -> None:
         self.twitter_image_channel_id: int | None = config_load_obj.get(TWITTER_IMAGE_CHANNEL_ID, default_values.get(TWITTER_IMAGE_CHANNEL_ID, None))
+        self.test_server_id: int | None = config_load_obj.get(TEST_SERVER_ID, default_values.get(TEST_SERVER_ID, None))
 
 # botの設定を管理するクラス
 class SettingManager:
